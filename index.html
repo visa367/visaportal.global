@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Visa Portal - Professional Verification</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #0f172a;
+        }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            overflow-x: hidden;
+            background-color: #fcfdfe;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-slide-up { animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        .hover-card {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .hover-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 40px 80px -15px rgba(37, 99, 235, 0.2);
+        }
+
+        .shape-blob {
+            position: absolute;
+            z-index: -1;
+            filter: blur(80px);
+            border-radius: 50%;
+            opacity: 0.4;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+
+        .status-dot {
+            width: 14px;
+            height: 14px;
+            background: #10b981;
+            border-radius: 50%;
+            position: relative;
+        }
+        .status-dot::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            border-radius: inherit;
+            animation: pulse-ring 2s infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(3.5); opacity: 0; }
+        }
+        
+        .hide { display: none; }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group input, .input-group select {
+            border: 2px solid transparent;
+            background: #f8fafc;
+            transition: all 0.3s ease;
+        }
+        .input-group input:focus, .input-group select:focus {
+            border-color: #2563eb;
+            background: white;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.05);
+        }
+
+        .slider-container {
+            overflow: hidden;
+            position: relative;
+        }
+        .slider-track {
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        .slide {
+            min-width: 100%;
+        }
+
+        .clearance-badge {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .action-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <!-- NAVBAR -->
+    <header class="fixed top-0 w-full z-50 glass-panel border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4 group cursor-pointer" onclick="showPage('home')">
+                <div class="w-11 h-11 bg-slate-900 rounded-2xl flex items-center justify-center shadow-xl group-hover:bg-blue-600 transition-colors duration-500">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h.5A2.5 2.5 0 0018 9.5V5a2 2 0 00-2-2h-3.935M14 18v1a2 2 0 01-2 2h-1m-4-6h1.5a2 2 0 002-2V8"></path></svg>
+                </div>
+                <span class="text-xl font-extrabold tracking-tighter uppercase">Global<span class="text-blue-600">Secure</span></span>
+            </div>
+            <nav class="hidden md:flex gap-8 items-center text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">
+                <a href="#" onclick="showPage('home')" class="hover:text-blue-600 transition">Network</a>
+                <a href="#clearance" class="hover:text-blue-600 transition">Live Status</a>
+                <a href="#intelligence" class="hover:text-blue-600 transition">Visa Intelligence</a>
+                <button onclick="showPage('status')" class="bg-blue-600 text-white px-6 py-3 rounded-2xl hover:bg-slate-900 transition-all shadow-lg shadow-blue-100 uppercase text-[9px] font-bold tracking-widest">Verify Now</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="relative pt-20 min-h-screen">
+        <div class="shape-blob w-[500px] h-[500px] bg-blue-200 top-[-10%] right-[-5%]"></div>
+        <div class="shape-blob w-[400px] h-[400px] bg-indigo-100 bottom-[5%] left-[-5%]"></div>
+
+        <!-- PAGE 1: HOME -->
+        <div id="home-page" class="animate-slide-up">
+            
+            <!-- AUTO SLIDER BANNER (Now including all dropdown countries) -->
+            <section class="max-w-7xl mx-auto px-6 mt-10">
+                <div class="slider-container rounded-[3rem] shadow-2xl border-8 border-white">
+                    <div class="slider-track" id="sliderTrack">
+                        <!-- Canada Slide -->
+                        <div class="slide h-[450px] relative bg-slate-900 flex items-center px-12 md:px-24 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1436491865332-7a61a109c0f2?w=1600" class="absolute inset-0 w-full h-full object-cover opacity-40">
+                            <div class="relative z-10 max-w-2xl">
+                                <span class="bg-blue-600 text-white px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">Important Alert</span>
+                                <h2 class="text-4xl md:text-6xl font-black text-white mt-4 leading-tight">New Skilled Worker <br/>Quota for Canada 🇨🇦</h2>
+                                <p class="text-slate-300 mt-4 font-medium">Over 50,000 slots opened for healthcare and tech professionals.</p>
+                            </div>
+                        </div>
+                        <!-- Saudi Arabia Slide -->
+                        <div class="slide h-[450px] relative bg-indigo-900 flex items-center px-12 md:px-24 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1600" class="absolute inset-0 w-full h-full object-cover opacity-40">
+                            <div class="relative z-10 max-w-2xl">
+                                <span class="bg-emerald-600 text-white px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">Global Update</span>
+                                <h2 class="text-4xl md:text-6xl font-black text-white mt-4 leading-tight">Saudi Arabia <br/>Vision 2030 Hiring 🇸🇦</h2>
+                                <p class="text-slate-300 mt-4 font-medium">Immediate placements available in NEOM and Riyadh projects.</p>
+                            </div>
+                        </div>
+                        <!-- Australia Slide -->
+                        <div class="slide h-[450px] relative bg-blue-900 flex items-center px-12 md:px-24 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?w=1600" class="absolute inset-0 w-full h-full object-cover opacity-40">
+                            <div class="relative z-10 max-w-2xl">
+                                <span class="bg-amber-600 text-white px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">Pacific Update</span>
+                                <h2 class="text-4xl md:text-6xl font-black text-white mt-4 leading-tight">Australia PR <br/>Pathway 2026 🇦🇺</h2>
+                                <p class="text-slate-300 mt-4 font-medium">Streamlined processing for Engineering and Mining sectors.</p>
+                            </div>
+                        </div>
+                        <!-- Germany Slide -->
+                        <div class="slide h-[450px] relative bg-zinc-900 flex items-center px-12 md:px-24 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=1600" class="absolute inset-0 w-full h-full object-cover opacity-40">
+                            <div class="relative z-10 max-w-2xl">
+                                <span class="bg-red-600 text-white px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">EU News</span>
+                                <h2 class="text-4xl md:text-6xl font-black text-white mt-4 leading-tight">Germany Opportunity <br/>Card Program 🇩🇪</h2>
+                                <p class="text-slate-300 mt-4 font-medium">Fast-track work permits for skilled European-bound talent.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LIVE CLEARANCE SECTION (Now with 7 candidates) -->
+            <section id="clearance" class="py-24">
+                <div class="max-w-7xl mx-auto px-6 mb-16 flex flex-col md:flex-row justify-between items-end gap-6">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="status-dot"></div>
+                            <span class="text-blue-600 font-black text-[10px] uppercase tracking-[0.4em]">Live Verification Stream</span>
+                        </div>
+                        <h2 class="text-5xl font-black tracking-tighter">Recent <span class="text-slate-400">Clearances.</span></h2>
+                    </div>
+                    <p class="text-slate-500 font-medium max-w-xs text-sm">Har minute naye professionals hamari global community ka hissa bante hain.</p>
+                </div>
+
+                <div class="no-scrollbar flex overflow-x-auto gap-8 px-6 pb-20 snap-x">
+                    <!-- Candidate 1 -->
+                    <div class="min-w-[340px] hover-card bg-white rounded-[3.5rem] p-5 snap-center shadow-sm border border-slate-100 relative group">
+                        <div class="h-[420px] rounded-[3rem] overflow-hidden mb-6 relative">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600" class="w-full h-full object-cover">
+                            <div class="absolute top-6 right-6 clearance-badge px-4 py-2 rounded-2xl flex items-center gap-2">
+                                <img src="https://flagcdn.com/ca.svg" class="w-5 h-5 rounded-full object-cover">
+                                <span class="text-[10px] font-black uppercase text-slate-800">Approved</span>
+                            </div>
+                        </div>
+                        <div class="px-4">
+                            <h3 class="text-2xl font-black text-slate-900">Maria J. <span class="text-sm font-normal text-slate-400 ml-2">#SK-982</span></h3>
+                            <div class="flex justify-between items-center mt-2">
+                                <p class="text-blue-600 font-bold text-xs uppercase tracking-widest">Medical Sector | Canada</p>
+                                <span class="text-[9px] font-black bg-slate-100 px-2 py-1 rounded text-slate-500">2 MINS AGO</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Candidate 2 -->
+                    <div class="min-w-[340px] hover-card bg-white rounded-[3.5rem] p-5 snap-center shadow-sm border border-slate-100 relative group">
+                        <div class="h-[420px] rounded-[3rem] overflow-hidden mb-6 relative">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600" class="w-full h-full object-cover">
+                            <div class="absolute top-6 right-6 clearance-badge px-4 py-2 rounded-2xl flex items-center gap-2">
+                                <img src="https://flagcdn.com/sa.svg" class="w-5 h-5 rounded-full object-cover">
+                                <span class="text-[10px] font-black uppercase text-slate-800">Cleared</span>
+                            </div>
+                        </div>
+                        <div class="px-4">
+                            <h3 class="text-2xl font-black text-slate-900">Ahmed Raza <span class="text-sm font-normal text-slate-400 ml-2">#SA-441</span></h3>
+                            <div class="flex justify-between items-center mt-2">
+                                <p class="text-emerald-600 font-bold text-xs uppercase tracking-widest">Engineering | Saudi Arabia</p>
+                                <span class="text-[9px] font-black bg-slate-100 px-2 py-1 rounded text-slate-500">15 MINS AGO</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Candidate 3 -->
+                    <div class="min-w-[340px] hover-card bg-white rounded-[3.5rem] p-5 snap-center shadow-sm border border-slate-100 relative group">
+                        <div class="h-[420px] rounded-[3rem] overflow-hidden mb-6 relative">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600" class="w-full h-full object-cover">
+                            <div class="absolute top-6 right-6 clearance-badge px-4 py-2 rounded-2xl flex items-center gap-2">
+                                <img src="https://flagcdn.com/au.svg" class="w-5 h-5 rounded-full object-cover">
+                                <span class="text-[10px] font-black uppercase text-slate-800">Verified</span>
+                            </div>
+                        </div>
+                        <div class="px-4">
+                            <h3 class="text-2xl font-black text-slate-900">Sarah Chen <span class="text-sm font-normal text-slate-400 ml-2">#AU-112</span></h3>
+                            <div class="flex justify-between items-center mt-2">
+                                <p class="text-amber-600 font-bold text-xs uppercase tracking-widest">IT Consultant | Australia</p>
+                                <span class="text-[9px] font-black bg-slate-100 px-2 py-1 rounded text-slate-500">32 MINS AGO</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Candidate 4 -->
+                    <div class="min-w-[340px] hover-card bg-white rounded-[3.5rem] p-5 snap-center shadow-sm border border-slate-100 relative group">
+                        <div class="h-[420px] rounded-[3rem] overflow-hidden mb-6 relative">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600" class="w-full h-full object-cover">
+                            <div class="absolute top-6 right-6 clearance-badge px-4 py-2 rounded-2xl flex items-center gap-2">
+                                <img src="https://flagcdn.com/de.svg" class="w-5 h-5 rounded-full object-cover">
+                                <span class="text-[10px] font-black uppercase text-slate-800">Approved</span>
+                            </div>
+                        </div>
+                        <div class="px-4">
+                            <h3 class="text-2xl font-black text-slate-900">Marco Weber <span class="text-sm font-normal text-slate-400 ml-2">#DE-778</span></h3>
+                            <div class="flex justify-between items-center mt-2">
+                                <p class="text-red-600 font-bold text-xs uppercase tracking-widest">Logistics | Germany</p>
+                                <span class="text-[9px] font-black bg-slate-100 px-2 py-1 rounded text-slate-500">1 HOUR AGO</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Candidate 5 -->
+                    <div class="min-w-[340px] hover-card bg-white rounded-[3.5rem] p-5 snap-center shadow-sm border border-slate-100 relative group">
+                        <div class="h-[420px] rounded-[3rem] overflow-hidden mb-6 relative">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600" class="w-full h-full object-cover">
+                            <div class="absolute top-6 right-6 clearance-badge px-4 py-2 rounded-2xl flex items-center gap-2">
+                                <img src="https://flagcdn.com/ca.svg" class="w-5 h-5 rounded-full object-cover">
+                                <span class="text-[10px] font-black uppercase text-slate-800">Cleared</span>
+                            </div>
+                        </div>
+                        <div class="px-4">
+                            <h3 class="text-2xl font-black text-slate-900">Elena Smith <span class="text-sm font-normal text-slate-400 ml-2">#SK-449</span></h3>
+                            <div class="flex justify-between items-center mt-2">
+                                <p class="text-blue-600 font-bold text-xs uppercase tracking-widest">Education | Canada</p>
+                                <span class="text-[9px] font-black bg-slate-100 px-2 py-1 rounded text-slate-500">3 HOURS AGO</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Candidate 6 -->
+                    <div class="min-w-[340px] hover-card bg-white rounded-[3.5rem] p-5 snap-center shadow-sm border border-slate-100 relative group">
+                        <div class="h-[420px] rounded-[3rem] overflow-hidden mb-6 relative">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600" class="w-full h-full object-cover">
+                            <div class="absolute top-6 right-6 clearance-badge px-4 py-2 rounded-2xl flex items-center gap-2">
+                                <img src="https://flagcdn.com/sa.svg" class="w-5 h-5 rounded-full object-cover">
+                                <span class="text-[10px] font-black uppercase text-slate-800">Verified</span>
+                            </div>
+                        </div>
+                        <div class="px-4">
+                            <h3 class="text-2xl font-black text-slate-900">Zaid Omar <span class="text-sm font-normal text-slate-400 ml-2">#SA-990</span></h3>
+                            <div class="flex justify-between items-center mt-2">
+                                <p class="text-emerald-600 font-bold text-xs uppercase tracking-widest">Architecture | Saudi Arabia</p>
+                                <span class="text-[9px] font-black bg-slate-100 px-2 py-1 rounded text-slate-500">4 HOURS AGO</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Candidate 7 -->
+                    <div class="min-w-[340px] hover-card bg-white rounded-[3.5rem] p-5 snap-center shadow-sm border border-slate-100 relative group">
+                        <div class="h-[420px] rounded-[3rem] overflow-hidden mb-6 relative">
+                            <img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?w=600" class="w-full h-full object-cover">
+                            <div class="absolute top-6 right-6 clearance-badge px-4 py-2 rounded-2xl flex items-center gap-2">
+                                <img src="https://flagcdn.com/au.svg" class="w-5 h-5 rounded-full object-cover">
+                                <span class="text-[10px] font-black uppercase text-slate-800">Approved</span>
+                            </div>
+                        </div>
+                        <div class="px-4">
+                            <h3 class="text-2xl font-black text-slate-900">Lily Evans <span class="text-sm font-normal text-slate-400 ml-2">#AU-231</span></h3>
+                            <div class="flex justify-between items-center mt-2">
+                                <p class="text-amber-600 font-bold text-xs uppercase tracking-widest">Health Science | Australia</p>
+                                <span class="text-[9px] font-black bg-slate-100 px-2 py-1 rounded text-slate-500">6 HOURS AGO</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TRACKER BOX -->
+            <section class="py-24 bg-slate-50 border-y border-slate-100">
+                <div class="max-w-4xl mx-auto px-6">
+                    <div class="glass-panel rounded-[4rem] p-10 md:p-16 border border-white shadow-2xl relative overflow-hidden animate-slide-up">
+                        <div class="absolute top-0 right-0 w-40 h-40 bg-blue-100/50 rounded-full blur-3xl -mr-20 -mt-20"></div>
+                        
+                        <div class="text-center mb-12">
+                            <span class="text-blue-600 font-black text-[10px] uppercase tracking-[0.4em] block mb-4">Official Verification</span>
+                            <h2 class="text-4xl font-black text-slate-950 tracking-tight uppercase">Application Portal</h2>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="input-group">
+                                    <label class="block text-[9px] font-black text-slate-400 uppercase tracking-widest ml-4 mb-2">Destination Country</label>
+                                    <select id="countrySelect" onchange="handleCountryChange()" class="w-full h-18 px-8 rounded-3xl outline-none font-bold text-slate-700 appearance-none bg-white shadow-sm border border-slate-100">
+                                        <option value="">Select Destination</option>
+                                        <option value="australia">Australia 🇦🇺</option>
+                                        <option value="canada">Canada 🇨🇦</option>
+                                        <option value="saudia">Saudi Arabia 🇸🇦</option>
+                                        <option value="germany">Germany 🇩🇪</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label class="block text-[9px] font-black text-slate-400 uppercase tracking-widest ml-4 mb-2">Associated Company</label>
+                                    <select id="companySelect" class="w-full h-18 px-8 rounded-3xl outline-none font-bold text-slate-700 appearance-none bg-white shadow-sm border border-slate-100">
+                                        <option value="">Select Company</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label class="block text-[9px] font-black text-slate-400 uppercase tracking-widest ml-4 mb-2">Passport / Ref No</label>
+                                    <input type="text" id="passportInput" placeholder="Enter Reference" class="w-full h-18 px-8 rounded-3xl outline-none font-mono font-bold text-slate-700 bg-white shadow-sm border border-slate-100">
+                                </div>
+                                <div class="input-group">
+                                    <label class="block text-[9px] font-black text-slate-400 uppercase tracking-widest ml-4 mb-2">Date of Birth</label>
+                                    <input type="date" id="dobInput" class="w-full h-18 px-8 rounded-3xl outline-none font-bold text-slate-700 bg-white shadow-sm border border-slate-100 uppercase text-xs">
+                                </div>
+                            </div>
+                            
+                            <button onclick="processTracker()" id="checkBtn" class="w-full h-20 bg-slate-950 text-white font-black text-lg rounded-3xl hover:bg-blue-600 transition-all duration-500 shadow-xl flex items-center justify-center gap-4 active:scale-[0.98]">
+                                VERIFY APPLICATION
+                            </button>
+                        </div>
+
+                        <!-- Success Results with PDF Options -->
+                        <div id="statusResult" class="hide mt-8 p-8 rounded-3xl bg-emerald-50 border border-emerald-100 text-center animate-slide-up">
+                            <div class="flex items-center justify-center gap-3 text-emerald-600 mb-2">
+                                <div class="status-dot"></div>
+                                <span class="font-black text-sm uppercase tracking-widest">Active / Approved</span>
+                            </div>
+                            <h3 class="text-xl font-black text-slate-900 mb-1">RECORD VERIFIED</h3>
+                            <p class="text-slate-600 text-sm mb-8">Your application has been successfully processed and cleared.</p>
+                            
+                            <!-- PDF Actions -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <a id="viewPdfBtn" href="#" target="_blank" class="action-btn flex items-center justify-center gap-3 bg-white border border-emerald-200 text-emerald-700 py-4 px-6 rounded-2xl font-black text-[11px] uppercase tracking-widest shadow-sm">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                                    View PDF Record
+                                </a>
+                                <a id="downloadPdfBtn" href="#" download class="action-btn flex items-center justify-center gap-3 bg-emerald-600 text-white py-4 px-6 rounded-2xl font-black text-[11px] uppercase tracking-widest shadow-lg shadow-emerald-100">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                    Download Digital PDF
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Not Found Box -->
+                        <div id="notFoundBox" class="hide mt-8 p-8 rounded-3xl bg-red-50 border border-red-100 text-center animate-slide-up">
+                            <p class="text-red-600 font-black text-sm uppercase mb-3">Record Not Found</p>
+                            <p class="text-slate-500 text-xs mb-4">No matching records found. Please contact an official agent for assistance.</p>
+                            <button onclick="consultAgent()" class="px-8 py-3 bg-white border border-red-200 rounded-2xl font-black text-[10px] text-slate-700 hover:shadow-lg transition-all uppercase tracking-widest">
+                                📞 Consult an Agent
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- STATUS VIEW PAGE -->
+        <div id="status-page" class="hide py-12 px-6 animate-slide-up">
+            <div class="max-w-4xl mx-auto text-center">
+                <button onclick="showPage('home')" class="mb-10 text-slate-400 font-black text-xs uppercase tracking-widest hover:text-blue-600 transition-colors">Back to Dashboard</button>
+                <div class="glass-panel p-20 rounded-[4rem]">
+                    <div class="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-8"></div>
+                    <h2 class="text-3xl font-black mb-6 uppercase">Syncing Security Credentials...</h2>
+                    <p class="text-slate-500 max-w-md mx-auto">Connecting to global workforce database for real-time verification.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-slate-900 py-20 px-6 text-white mt-20">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-2xl font-black italic">GLOBAL<span class="text-blue-600">SECURE.</span></div>
+            <div class="flex gap-10 text-[10px] font-black uppercase tracking-widest opacity-60">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Verification Guide</a>
+            </div>
+            <p class="text-[9px] opacity-40 uppercase tracking-[0.2em]">© 2026 International Recruitment Board.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Google Drive PDF Config
+        const PDF_FILE_ID = "1TdNSn0lqm2yqNsufw8BO0z6o0vAwEKCy";
+        const VIEW_URL = `https://drive.google.com/file/d/15W6Vy_Bskg9b8hBa-1KUUX-oUHgnq0oD/view?usp=drive_link{PDF_FILE_ID}/view?usp=sharing`;
+        const DOWNLOAD_URL = `https://drive.google.com/file/d/15W6Vy_Bskg9b8hBa-1KUUX-oUHgnq0oD/view?usp=drive_link${PDF_FILE_ID}`;
+
+        const companyData = {
+            australia: ["BHP Group", "Rio Tinto", "Atlassian"],
+            canada: ["AG Food", "Maple Leaf", "Eden Company"],
+            saudia: ["Almarai", "Saudi Aramco", "Almajal Service"],
+            germany: ["Siemens AG", "Volkswagen Group", "BASF"]
+        };
+
+        const validUser = {
+            passport: "V7857769",
+            dob: "1987-06-07",
+            country: "canada",
+            company: "Maple Leaf"
+        };
+
+        let currentSlide = 0;
+        const totalSlides = 4; // Canada, Saudi, Australia, Germany
+        const sliderTrack = document.getElementById('sliderTrack');
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }, 6000);
+
+        function handleCountryChange() {
+            const country = document.getElementById('countrySelect').value;
+            const companyDropdown = document.getElementById('companySelect');
+            companyDropdown.innerHTML = '<option value="">Select Company</option>';
+            if (country && companyData[country]) {
+                companyData[country].forEach(comp => {
+                    const option = document.createElement('option');
+                    option.value = comp;
+                    option.textContent = comp;
+                    companyDropdown.appendChild(option);
+                });
+            }
+        }
+
+        function showPage(pageId) {
+            const home = document.getElementById('home-page');
+            const status = document.getElementById('status-page');
+            if (pageId === 'home') {
+                home.classList.remove('hide');
+                status.classList.add('hide');
+            } else {
+                home.classList.add('hide');
+                status.classList.remove('hide');
+                setTimeout(() => showPage('home'), 2000); 
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function consultAgent() {
+            alert("Connecting to an official representative. Please hold.");
+        }
+
+        function processTracker() {
+            const passport = document.getElementById('passportInput').value.trim();
+            const dob = document.getElementById('dobInput').value;
+            const country = document.getElementById('countrySelect').value;
+            const company = document.getElementById('companySelect').value;
+            
+            const resBox = document.getElementById('statusResult');
+            const warnBox = document.getElementById('notFoundBox');
+            const btn = document.getElementById('checkBtn');
+
+            if (!passport || !dob || !country || !company) {
+                alert("Please fill in all verification fields.");
+                return;
+            }
+
+            resBox.classList.add('hide');
+            warnBox.classList.add('hide');
+            btn.innerHTML = "COMMUNICATING WITH SERVER...";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = "VERIFY APPLICATION";
+                btn.disabled = false;
+                
+                const isPassportMatch = passport.toUpperCase() === validUser.passport.toUpperCase();
+                const isDobMatch = dob === validUser.dob;
+                const isCountryMatch = country === validUser.country;
+                const isCompanyMatch = company === validUser.company;
+
+                if (isPassportMatch && isDobMatch && isCountryMatch && isCompanyMatch) {
+                    document.getElementById('viewPdfBtn').href = VIEW_URL;
+                    document.getElementById('downloadPdfBtn').href = DOWNLOAD_URL;
+                    
+                    resBox.classList.remove('hide');
+                    resBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    warnBox.classList.remove('hide');
+                    warnBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }, 1800);
+        }
+    </script>
+</body>
+</html>
